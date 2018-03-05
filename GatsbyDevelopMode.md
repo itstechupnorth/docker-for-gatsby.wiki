@@ -54,4 +54,4 @@ To create a production build, use gatsby build
 
 ### Open Browser
 
-Note ```On Your Network:  http://172.17.0.3:8000/``` and open this link in a <a href='https://www.wikidata.org/wiki/Q777' rel='tag'>Google Chrome</a>.
+Note ```On Your Network:  http://172.17.0.3:8000/``` and open this link in <a href='https://www.wikidata.org/wiki/Q777' rel='tag'>Google Chrome</a> (recommended for <a href='https://reactjs.org/' rel='tag'>React</a> development).
