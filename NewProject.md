@@ -57,3 +57,52 @@ setgid to override primary group ID with directory group ID
 ```bash
 tun@argos ~/source/gatsby-starter-coming-soon $ chmod g+s .
 ```
+### Set Up Container
+
+In the project directory
+
+#### Find Image
+
+Use ```docker images``` to find image.
+
+For example
+
+```bash
+tun@argos ~/source/gatsby-starter-coming-soon $ docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+<none>              <none>              d81263a4ef1f        2 days ago          347MB
+<none>              <none>              a6cfce1aa6b9        2 days ago          201MB
+<none>              <none>              3e88d4eccca7        2 days ago          122MB
+```
+
+And note ```IMAGE ID``` for example ```d81263a4ef1f```
+
+#### Run New Container
+
+Run new container from the image by (for example ```d81263a4ef1f```) with project directory mounted as ```/usr/app```
+
+```bash
+tun@argos ~/source/gatsby-starter-coming-soon $ docker run -d -it --mount type=bind,source="$(pwd)",target=/usr/app d81263a4ef1f
+c28aa5345f536ded1081c4794984b876748fc3bf124acb89596a193b33e61e2e
+```
+
+Note container ID is ```c28aa5345f536ded1081c4794984b876748fc3bf124acb89596a193b33e61e2e```
+
+#### Discover Container Name
+
+For example, container ```c28aa5345f53``` is named ```upbeat_hypatia```
+
+```bash
+tun@argos ~/source/gatsby-starter-coming-soon $ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+c28aa5345f53        d81263a4ef1f        "/bin/sh"           2 minutes ago       Up 2 minutes                            upbeat_hypatia
+```
+
+#### Open Terminal 
+
+Open terminal to continue with [[Daily Development | DailyDevelopment]].
+
+```bash
+tun@argos ~/source/gatsby-starter-coming-soon $ docker exec -it upbeat_hypatia /bin/bash
+bash-4.4$ 
+```
