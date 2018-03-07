@@ -9,7 +9,9 @@ How to map a new container to a new project.
 
 ## Recipe
 
-### Get The Initial Project Code
+### Set Up Project
+
+#### Get The Initial Project Code
 
 Typically by cloning.
 
@@ -24,17 +26,17 @@ remote: Total 5 (delta 0), reused 0 (delta 0), pack-reused 0
 Receiving objects: 100% (5/5), done.
 ```
 
-### Open Project Directory
+#### Open Project Directory
 
 ```bash
 tun@argos ~/source $ cd gatsby-starter-coming-soon/
 ```
 
-### Update Permissions
+#### Update Permissions
 
 See [[Mapping Docker Users and Groups|MappingDockerUsersAndGroups]] for an explanation
 
-#### Own By Shared Group
+##### Own By Shared Group
 
 For example, when ```docker-volume``` is the local group sharing the gatsby GID in Docker
 
@@ -42,13 +44,13 @@ For example, when ```docker-volume``` is the local group sharing the gatsby GID 
 tun@argos ~/source/gatsby-starter-coming-soon $ chgrp -R docker-volume .
 ```
 
-#### Writable by Shared Group 
+##### Writable by Shared Group 
 
 ```
 tun@argos ~/source/gatsby-starter-coming-soon $ chmod -R g+w .
 ```
 
-#### Inherit shared group 
+##### Inherit shared group 
 
 setgid to override primary group ID with directory group ID
 
