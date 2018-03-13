@@ -106,3 +106,5 @@ Open terminal to continue with [[Daily Development | DailyDevelopment]].
 tun@argos ~/source/gatsby-starter-coming-soon $ docker exec -it upbeat_hypatia /bin/bash
 bash-4.4$ 
 ```
+
+Be prepared to run ```npm install```
